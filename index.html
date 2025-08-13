@@ -4,6 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>Special Gift</title>
+
+  <!-- Heart favicon -->
+  <link rel="icon" href="data:image/svg+xml,
+    %3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E
+    %3Ctext y='0.9em' font-size='90'%3E💖%3C/text%3E
+    %3C/svg%3E">
+
   <style>
     :root{
       --bg: #0b0b10;
@@ -29,11 +36,23 @@
       opacity: .35;
     }
     .hearts-bg span{
-      position: absolute; font-size: 20px; animation: float 12s linear infinite;
+      position: absolute;
+      font-size: 20px;
+      animation: float linear infinite;
+      animation-fill-mode: forwards;
     }
     @keyframes float{
-      from{ transform: translateY(110vh) rotate(0deg); }
-      to{ transform: translateY(-10vh) rotate(360deg); }
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-5vh) rotate(360deg);
+        opacity: 0; /* vanish at top */
+      }
     }
 
     .center{
@@ -87,7 +106,7 @@
   </main>
 
   <div id="reveal">
-    <h1>Địt mẹ m</h1>
+    <h1>Địt mẹ mày nguuuu🤭</h1>
   </div>
 
   <script>
@@ -99,8 +118,9 @@
       s.style.left = Math.random()*100 + 'vw';
       s.style.bottom = (-10 + Math.random()*20) + 'vh';
       s.style.fontSize = (14 + Math.random()*24) + 'px';
-      s.style.animationDuration = (9 + Math.random()*8) + 's';
-      s.style.animationDelay = (Math.random()*-12) + 's';
+      const dur = 9 + Math.random()*8;
+      s.style.animationDuration = dur + 's';
+      s.style.animationDelay = (Math.random()*-dur) + 's';
       bg.appendChild(s);
     }
 
