@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Special Gift</title>
+  <style>
+    :root{
+      --bg: #0b0b10;
+      --fg: #f7f7fb;
+      --pink: #ff3b81;
+      --pink-2: #ff6fa3;
+      --glass: rgba(255,255,255,0.08);
+      --glass-2: rgba(255,255,255,0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 10% 10%, #13131a, var(--bg)),
+                  radial-gradient(900px 600px at 90% 20%, #141420, var(--bg));
+      color: var(--fg);
+      overflow: hidden;
+    }
+
+    .hearts-bg{
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+      filter: drop-shadow(0 2px 6px rgba(255,59,129,.35));
+      opacity: .35;
+    }
+    .hearts-bg span{
+      position: absolute; font-size: 20px; animation: float 12s linear infinite;
+    }
+    @keyframes float{
+      from{ transform: translateY(110vh) rotate(0deg); }
+      to{ transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    .center{
+      height: 100%; display: grid; place-items: center; padding: 24px;
+    }
+
+    .card{
+      padding: 20px; border-radius: 20px; background: linear-gradient(180deg, var(--glass-2), var(--glass));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn{
+      position: relative; display: inline-grid; place-items: center;
+      padding: 14px 20px; font-size: 16px; font-weight: 700;
+      color: white; background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      border: none; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255, 59, 129, .35);
+      transition: transform .12s ease, box-shadow .12s ease;
+      width: 100%;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 16px 32px rgba(255,59,129,.45); }
+    .btn:active{ transform: translateY(0); }
+
+    #reveal{
+      position: fixed; inset: 0; display: none; place-items: center;
+      background: radial-gradient(1200px 800px at 50% 50%, #1a1020, #06050a);
+      color: #fff; text-align: center; padding: 24px;
+      z-index: 50;
+    }
+    #reveal.show{ display: grid; }
+    #reveal h1{
+      font-size: clamp(40px, 12vw, 100px);
+      margin: 0; font-weight: 900;
+    }
+
+    .hint{ opacity:.7; font-size: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+  <main class="center">
+    <section class="card">
+      <button id="giftBtn" class="btn">special gift for you ;)</button>
+      <div class="hint">Tap the button</div>
+    </section>
+  </main>
+
+  <div id="reveal">
+    <h1>Địt mẹ m</h1>
+  </div>
+
+  <script>
+    const bg = document.querySelector('.hearts-bg');
+    const HEARTS = 20;
+    for(let i=0;i<HEARTS;i++){
+      const s = document.createElement('span');
+      s.textContent = Math.random() < .5 ? '💖' : '❤️';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.bottom = (-10 + Math.random()*20) + 'vh';
+      s.style.fontSize = (14 + Math.random()*24) + 'px';
+      s.style.animationDuration = (9 + Math.random()*8) + 's';
+      s.style.animationDelay = (Math.random()*-12) + 's';
+      bg.appendChild(s);
+    }
+
+    const btn = document.getElementById('giftBtn');
+    const reveal = document.getElementById('reveal');
+
+    btn.addEventListener('click', () => {
+      reveal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+
+    reveal.addEventListener('click', () => reveal.classList.remove('show'));
+    window.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape'){ reveal.classList.remove('show'); }
+    });
+  </script>
+</body>
+</html>
